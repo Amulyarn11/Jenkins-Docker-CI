@@ -15,12 +15,11 @@ pipeline {
         }
 
         stage('2. Application Build & Test') {
-            steps {
-                bat 'python --version'
-                bat 'python app.py'
-            }
-        }
-
+    steps {
+        bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" --version'
+        bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" app.py'
+    }
+}
         stage('3. Build & Tag Docker Image') {
             steps {
                 bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
