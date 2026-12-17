@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -15,7 +16,8 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" app.py'
+                bat 'python --version'
+                bat 'python app.py'
             }
         }
 
@@ -35,7 +37,7 @@ pipeline {
 
     post {
         success {
-            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
+            echo "Pipeline succeeded!"
         }
     }
 }
