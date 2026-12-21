@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         REGISTRY = "localhost:5000"
-        IMAGE_NAME = "doc-app"
+        IMAGE_NAME = "amulya-demo-app"
         PYTHON_PATH = "C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
         DOCKER_PATH = "C:\\Users\\STUDENT\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe"
     }
@@ -39,8 +39,9 @@ pipeline {
 
     post {
         success {
-            echo "Pipeline succeeded!"
+            echo "Amulya Docker Pipeline succeeded!"
         }
+
         failure {
             echo "Pipeline failed! Check Console Output."
         }
