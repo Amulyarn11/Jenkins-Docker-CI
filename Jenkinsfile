@@ -1,13 +1,14 @@
-
 pipeline {
     agent any
 
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "doc-app"
+        PYTHON_PATH = "C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
     }
 
     stages {
+
         stage('1. Checkout Code') {
             steps {
                 checkout scm
@@ -15,11 +16,12 @@ pipeline {
         }
 
         stage('2. Application Build & Test') {
-    steps {
-        bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" --version'
-        bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" app.py'
-    }
-}
+            steps {
+                bat "\"${PYTHON_PATH}\" --version"
+                bat "\"${PYTHON_PATH}\" app.py"
+            }
+        }
+
         stage('3. Build & Tag Docker Image') {
             steps {
                 bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
@@ -37,6 +39,10 @@ pipeline {
     post {
         success {
             echo "Pipeline succeeded!"
+        }
+
+        failure {
+            echo "Pipeline failed! Check Console Output."
         }
     }
 }
